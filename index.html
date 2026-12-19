@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fcf6ea">
+  <meta name="description" content="빵이 떨어지는 줄을 톡! 온누리 빵집의 막대 잡기 챌린지.">
+  <title>빵빵 잡아뽱 | 온누리 빵집</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <main class="app">
+    <header>
+      <div class="brand"><img src="assets/logo.png" alt="">온누리 빵집</div>
+      <div class="progress" role="progressbar" aria-label="게임 진행" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1">
+        <span></span><span></span><span></span><span></span><span></span>
+      </div>
+    </header>
+
+    <section class="screen" id="start" aria-labelledby="title">
+      <div class="hero">
+        <span class="spark spark-left" aria-hidden="true">✧</span>
+        <span class="spark spark-right" aria-hidden="true">✧</span>
+        <span class="spark spark-top" aria-hidden="true">✦</span>
+        <p class="badge">◴ 반응속도 챌린지</p>
+        <h1 id="title" tabindex="-1">빵빵 <strong>잡아뽱</strong></h1>
+        <p>빵이 떨어지는 순간, 화면을 톡!</p>
+      </div>
+      <p class="offer-card" id="friend-score" hidden></p>
+      <fieldset>
+        <legend>어떤 빵을 잡을래?</legend>
+        <p class="pick-hint">하나만 골라줘</p>
+        <label class="bread">
+          <img src="assets/baguette.png" alt="">
+          <span><small>바삭바삭</small><b>바게트 빵</b></span>
+          <input type="radio" name="bread" value="baguette">
+        </label>
+        <label class="bread">
+          <img src="assets/red-bean.png" alt="">
+          <span><small>달콤달콤</small><b>팡팡 단팥빵</b></span>
+          <input type="radio" name="bread" value="red-bean">
+        </label>
+        <label class="bread">
+          <img src="assets/ai-bread.png" alt="">
+          <span><small>푹신푹신</small><b>에이아이 빵</b></span>
+          <input type="radio" name="bread" value="ai-bread">
+        </label>
+      </fieldset>
+      <footer>
+        <button class="primary" id="start-game" disabled>도전하기 <span aria-hidden="true">→</span></button>
+        <p class="offer-note">🎟 친구 5명에게 공유하면 빵 1개 무료!</p>
+      </footer>
+    </section>
+
+    <section class="screen" id="game" aria-labelledby="game-title" hidden>
+      <div class="heading">
+        <h2 id="game-title" tabindex="-1">떨어지는 줄을 톡!</h2>
+        <p>높은 칸에서 잡을수록 점수가 높아!</p>
+      </div>
+      <div class="scoreboard">
+        <div><small>점수</small><b id="live-score">0</b></div>
+        <div id="round-indicators" class="round-indicators" aria-label="잡기 진행"></div>
+        <div><small>최고 속도</small><b id="best-time">–</b></div>
+      </div>
+      <div class="arena" id="arena" aria-label="막대 잡기 게임판">
+        <div class="score-zones" id="score-zones" aria-hidden="true"></div>
+        <div class="lanes" id="lanes"></div>
+        <div class="game-banner" id="game-banner" hidden></div>
+      </div>
+      <p id="game-status" class="game-status" role="status">준비…</p>
+      <footer>
+        <button class="secondary" data-home>빵 다시 고르기</button>
+      </footer>
+    </section>
+
+    <section class="screen" id="result" aria-labelledby="result-title" hidden>
+      <div class="heading">
+        <img class="result-bread" id="result-bread" alt="">
+        <h2 id="result-title" tabindex="-1"></h2>
+        <p class="record"><span id="record"></span><small>점</small></p>
+        <p id="result-summary"></p>
+      </div>
+      <ol class="round-results" id="round-results" aria-label="막대별 기록"></ol>
+      <p class="offer-card">친구 5명에게 공유하면<br><strong>온누리 빵집 매장에서 빵 1개 공짜!</strong></p>
+      <footer>
+        <button class="primary" id="open-share">친구에게 기록 보내기 →</button>
+        <button class="secondary" id="play-again">다시 도전</button>
+        <button class="secondary" data-home>빵 다시 고르기</button>
+      </footer>
+    </section>
+
+    <section class="screen" id="share" aria-labelledby="share-title" hidden>
+      <div class="heading">
+        <h2 id="share-title" tabindex="-1">친구에게 기록 보내기</h2>
+        <p>친구 5명에게 게임 링크를 보내줘!</p>
+      </div>
+      <blockquote id="share-message" class="offer-card"></blockquote>
+      <div class="share-actions">
+        <button class="primary" id="native-share">공유하기</button>
+        <button class="secondary" id="copy-link">링크 복사</button>
+      </div>
+      <div id="manual-copy" hidden>
+        <label for="share-link">게임 링크</label>
+        <input id="share-link" type="url" readonly>
+      </div>
+      <p id="share-status" class="feedback" role="status"></p>
+      <footer>
+        <label class="confirmation"><input id="confirm-share" type="checkbox"> 친구 5명에게 게임 링크를 보냈어요</label>
+        <button class="primary" id="issue-coupon" disabled>쿠폰 받기 →</button>
+        <button class="secondary" id="back-result">기록 보기</button>
+      </footer>
+    </section>
+
+    <section class="screen" id="coupon" aria-labelledby="coupon-title" hidden>
+      <div class="ticket">
+        <p class="badge">체험용 쿠폰</p>
+        <p>온누리 빵집</p>
+        <h2 id="coupon-title" tabindex="-1">빵 1개 무료 교환권</h2>
+        <p class="coupon-code" id="coupon-code"></p>
+        <p>1회 사용</p>
+        <hr>
+        <p>실제 행사에서는 매장에서<br>직원에게 이 화면을 보여주세요.</p>
+      </div>
+      <footer><button class="primary" data-home>처음으로</button></footer>
+    </section>
+  </main>
+</body>
+</html>
